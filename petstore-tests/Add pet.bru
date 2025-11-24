@@ -1,0 +1,33 @@
+meta {
+  name: Add pet
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://petstore.swagger.io/v2/pet
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "id": 12345,
+    "name": "BrunoTestPet",
+    "status": "available"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body: contains "BrunoTestPet"
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
